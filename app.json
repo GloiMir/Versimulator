@@ -2,7 +2,7 @@
   "expo": {
     "name": "Versimulator",
     "slug": "Versimulator",
-    "version": "1.0.0",
+    "version": "1.4.0",
     "orientation": "portrait",
     "icon": "./assets/logo.png",
     "userInterfaceStyle": "light",
@@ -21,7 +21,7 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "versionCode": 1,
+      "versionCode": 4,
       "package": "com.gloire2707.Versimulator"
     },
     "web": {
