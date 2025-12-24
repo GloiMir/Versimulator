@@ -1,5 +1,5 @@
 // Page d'acceuil
-import { View, Text, StyleSheet, Dimensions, StatusBar, TouchableOpacity,PixelRatio, Alert } from 'react-native'
+import { View, Text, StyleSheet, Dimensions, TouchableOpacity,PixelRatio, Alert } from 'react-native'
 import { Overlay } from 'react-native-elements'
 import React,{useState,useRef,useEffect} from 'react'
 import { MaterialIcons,FontAwesome5, Entypo, FontAwesome} from '@expo/vector-icons'
@@ -16,9 +16,10 @@ import { getCoupons } from '../utilitaires/Storage'
 import { deleteCoupon, loadCoupons } from '../utilitaires/Redux'
 import { useDispatch } from 'react-redux'
 
-import {SafeAreaView} from 'react-native-safe-area-context'
+import {SafeAreaView,useSafeAreaInsets} from 'react-native-safe-area-context'
 
 const Home = (props) => {
+    const insets = useSafeAreaInsets()
     const dispatch = useDispatch()
     const coupons = useSelector(state=>state.coupons)
     const [show,setShow] = useState(false)
@@ -97,7 +98,7 @@ const Home = (props) => {
         chargerCoupons()
     },[])
     return (
-        <SafeAreaView style={Style.container}>
+        <SafeAreaView style={[Style.container,{height:Dimensions.get('window').height-50-insets.top}]} edges={['right', 'left', 'bottom']}>
             <FlashList
                 estimatedItemSize={50}
                 data={coupons}
@@ -184,7 +185,7 @@ const Style = StyleSheet.create({
     container : {
         flex:1,
         backgroundColor:'#FFFFFF',
-        height:Dimensions.get('window').height-StatusBar.currentHeight-50,
+        // height:Dimensions.get('window').height-50,
         width:Dimensions.get('window').width
     },
     liste:{

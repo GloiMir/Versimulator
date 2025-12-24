@@ -1,5 +1,5 @@
 // Page de modification des coupons
-import { View, Text, StyleSheet, Dimensions, TouchableOpacity,StatusBar,TextInput,ScrollView,PixelRatio } from 'react-native'
+import { View, Text, StyleSheet, Dimensions, TouchableOpacity,TextInput,ScrollView,PixelRatio } from 'react-native'
 import React,{useState} from 'react'
 import { Overlay } from 'react-native-elements'
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view'
@@ -7,9 +7,10 @@ import  DatePicker from 'react-native-modern-datepicker'
 import { useDispatch } from 'react-redux'
 import { editCoupon } from '../utilitaires/Redux'
 
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { SafeAreaView,useSafeAreaInsets } from 'react-native-safe-area-context'
 
 const Edit = (props) => {
+    const insets = useSafeAreaInsets()
     const dispatch = useDispatch()
     const index = props.route.params.index
     const [couleur,setCouleur] = useState(props.route.params.coupon.couleur)
@@ -36,7 +37,7 @@ const Edit = (props) => {
     } 
   return (
     <KeyboardAwareScrollView>
-        <SafeAreaView style={Style.container}>
+        <SafeAreaView style={[Style.container,{height:Dimensions.get('window').height-insets.top-50}]} edges={['right', 'left', 'bottom']}>
             <View style={{backgroundColor:couleur,width:Dimensions.get('window').width-10,height:Dimensions.get('window').height/6,justifyContent:'center',alignItems:'center'}}>
                 <Text style={{color:'#FFFFFF',fontSize:30,textAlign:'center',fontWeight:'bold',textShadowColor:'rgba(0,0,0,1)',textShadowOffset:{width:2,height:2,},textShadowRadius:1}}> Couleur de l'arière plan</Text>
             </View>
@@ -114,7 +115,7 @@ const Style = StyleSheet.create({
       flex:1,
       backgroundColor:'#FFFFFF',
       width:Dimensions.get('window').width,
-      height:Dimensions.get('window').height-StatusBar.currentHeight-50,
+    //   height:Dimensions.get('window').height-StatusBar.currentHeight-50,
       justifyContent:'space-evenly',
       alignItems:'center'
   },

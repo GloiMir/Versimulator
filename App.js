@@ -22,7 +22,7 @@
 
 import 'react-native-gesture-handler'
 
-import { StyleSheet, Text, View, StatusBar } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import Navigation from './utilitaires/Navigation';
 import Home from './composants/Home'
 // import Add from './composants/Add';
@@ -30,19 +30,21 @@ import Home from './composants/Home'
 import { store } from './utilitaires/Redux';
 import { Provider } from 'react-redux'
 import { NavigationContainer } from '@react-navigation/native';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider,initialWindowMetrics } from 'react-native-safe-area-context';
 
 export default function App() {
   return (
     <Provider store={store}>
-      <NavigationContainer>
-        <StatusBar
-          animated={true}
-          backgroundColor="#1A2902"
-          barStyle="light-content"
-          hidden={false}
-        />
-        <Navigation />
-      </NavigationContainer> 
+      <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+        <NavigationContainer>
+          <StatusBar
+            style='light'
+            translucent={true}
+          />
+          <Navigation />
+        </NavigationContainer> 
+      </SafeAreaProvider>
     </Provider>
   );
 }
