@@ -7,6 +7,8 @@ import  DatePicker from 'react-native-modern-datepicker'
 import { useDispatch } from 'react-redux'
 import { editCoupon } from '../utilitaires/Redux'
 
+import { SafeAreaView } from 'react-native-safe-area-context'
+
 const Edit = (props) => {
     const dispatch = useDispatch()
     const index = props.route.params.index
@@ -34,7 +36,7 @@ const Edit = (props) => {
     } 
   return (
     <KeyboardAwareScrollView>
-        <View style={Style.container}>
+        <SafeAreaView style={Style.container}>
             <View style={{backgroundColor:couleur,width:Dimensions.get('window').width-10,height:Dimensions.get('window').height/6,justifyContent:'center',alignItems:'center'}}>
                 <Text style={{color:'#FFFFFF',fontSize:30,textAlign:'center',fontWeight:'bold',textShadowColor:'rgba(0,0,0,1)',textShadowOffset:{width:2,height:2,},textShadowRadius:1}}> Couleur de l'arière plan</Text>
             </View>
@@ -103,7 +105,7 @@ const Edit = (props) => {
                     <Text style={{color:'#FFFFFF',fontSize:contenu.length < 351 ? 20/PixelRatio.getFontScale():18/PixelRatio.getFontScale(),fontWeight:'bold',borderTopColor:'#FFFFFF',fontStyle:'italic'}}>{verset} </Text>
                 </View>
             </Overlay>
-        </View>
+        </SafeAreaView>
     </KeyboardAwareScrollView>
   )
 }

@@ -16,6 +16,8 @@ import { getCoupons } from '../utilitaires/Storage'
 import { deleteCoupon, loadCoupons } from '../utilitaires/Redux'
 import { useDispatch } from 'react-redux'
 
+import {SafeAreaView} from 'react-native-safe-area-context'
+
 const Home = (props) => {
     const dispatch = useDispatch()
     const coupons = useSelector(state=>state.coupons)
@@ -95,7 +97,7 @@ const Home = (props) => {
         chargerCoupons()
     },[])
     return (
-        <View style={Style.container}>
+        <SafeAreaView style={Style.container}>
             <FlashList
                 estimatedItemSize={50}
                 data={coupons}
@@ -174,7 +176,7 @@ const Home = (props) => {
                     </TouchableOpacity>
                 </View>
             </Overlay>
-        </View>
+        </SafeAreaView>
     )
 }
 
