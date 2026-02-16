@@ -8,9 +8,16 @@ import { useDispatch } from 'react-redux'
 import { editCoupon } from '../utilitaires/Redux'
 
 import { SafeAreaView,useSafeAreaInsets } from 'react-native-safe-area-context'
+import { useHeaderHeight } from '@react-navigation/elements'
 
 const Edit = (props) => {
     const insets = useSafeAreaInsets()
+    const headerHeight = useHeaderHeight();
+    const windowHeight = Dimensions.get('window').height;
+
+    // La zone utile réelle est :
+    const contentHeight = windowHeight - headerHeight - insets.bottom;
+    
     const dispatch = useDispatch()
     const index = props.route.params.index
     const [couleur,setCouleur] = useState(props.route.params.coupon.couleur)
@@ -36,26 +43,31 @@ const Edit = (props) => {
         return {jour:dayFormatter.format(newDate).charAt(0).toUpperCase()+dayFormatter.format(newDate).slice(1),mois:monthFormatter.format(newDate).charAt(0).toUpperCase()+monthFormatter.format(newDate).slice(1),date:newDate.getDate(),annee:newDate.getFullYear()}
     } 
   return (
-    <KeyboardAwareScrollView>
-        <SafeAreaView style={[Style.container,{height:Dimensions.get('window').height-insets.top-50}]} edges={['right', 'left', 'bottom']}>
-            <View style={{backgroundColor:couleur,width:Dimensions.get('window').width-10,height:Dimensions.get('window').height/6,justifyContent:'center',alignItems:'center'}}>
+    <KeyboardAwareScrollView
+        style={{ flex: 1 }} // Prend tout l'espace
+        contentContainerStyle={{ flexGrow: 1 }} // Permet au contenu de s'étendre
+        enableOnAndroid={true} // Important pour Android
+        extraScrollHeight={20} // Ajoute une marge au-dessus du clavier
+    >
+        <View style={Style.container} >
+            <View style={{backgroundColor:couleur,width:Dimensions.get('window').width-10,height:contentHeight/6,justifyContent:'center',alignItems:'center'}}>
                 <Text style={{color:'#FFFFFF',fontSize:30,textAlign:'center',fontWeight:'bold',textShadowColor:'rgba(0,0,0,1)',textShadowOffset:{width:2,height:2,},textShadowRadius:1}}> Couleur de l'arière plan</Text>
             </View>
-            <TouchableOpacity style={Style.bouton1} onPress={()=>setShowCouleurs(true)}>
+            <TouchableOpacity style={[Style.bouton1,{height:contentHeight/12}]} onPress={()=>setShowCouleurs(true)}>
                 <Text style={Style.titreBouton1}>Changer la couleur de l'arière plan</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={Style.bouton1} onPress={()=>setShowDate(true)}>
+            <TouchableOpacity style={[Style.bouton1,{height:contentHeight/12}]} onPress={()=>setShowDate(true)}>
                 <Text style={Style.titreBouton1}>{date.length==0?"Séléctionnez la date":new Date(date.replaceAll('/','-')+'T12:00:00.000+00:00').toLocaleDateString()}</Text>
             </TouchableOpacity>
-            <TextInput value={verset} onChangeText={setVerset} style={Style.verset} placeholder="Entrez le verset" selectionColor={couleur} />
-            <TextInput value={contenu} onChangeText={setContenu} style={Style.contenu} placeholder='Entrez le contenu du verset' multiline selectionColor={couleur} />
+            <TextInput placeholderTextColor={'rgba(0,0,0,0.5)'} value={verset} onChangeText={setVerset} style={[Style.verset,{height:contentHeight/12}]} placeholder="Entrez le verset" selectionColor={couleur} />
+            <TextInput placeholderTextColor={'rgba(0,0,0,0.5)'} value={contenu} onChangeText={setContenu} style={[Style.contenu,{height:contentHeight/3}]} placeholder='Entrez le contenu du verset' multiline selectionColor={couleur} />
             <View style={{width:Dimensions.get('window').width-10,flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
-                <TouchableOpacity style={Style.bouton2} onPress={()=>{
+                <TouchableOpacity style={[Style.bouton2,{height:contentHeight/12}]} onPress={()=>{
                     if(date.length>0&&verset.length>0&&contenu.length>0) setShow(true)
                 }}>
                     <Text style={Style.titreBouton2}>Previsualiser</Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={Style.bouton2} onPress={()=>{
+                <TouchableOpacity style={[Style.bouton2,{height:contentHeight/12}]} onPress={()=>{
                     if(date.length>0&&verset.length>0&&contenu.length>0){
                         dispatch(editCoupon({index,coupon:{date,verset,contenu,time:date.replaceAll('/','-')+'T12:00:00.000+00:00',couleur}}))
                         props.navigation.goBack()
@@ -106,7 +118,7 @@ const Edit = (props) => {
                     <Text style={{color:'#FFFFFF',fontSize:contenu.length < 351 ? 20/PixelRatio.getFontScale():18/PixelRatio.getFontScale(),fontWeight:'bold',borderTopColor:'#FFFFFF',fontStyle:'italic'}}>{verset} </Text>
                 </View>
             </Overlay>
-        </SafeAreaView>
+        </View>
     </KeyboardAwareScrollView>
   )
 }

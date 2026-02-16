@@ -31,19 +31,22 @@ import { store } from './utilitaires/Redux';
 import { Provider } from 'react-redux'
 import { NavigationContainer } from '@react-navigation/native';
 import { StatusBar } from 'expo-status-bar';
-import { SafeAreaProvider,initialWindowMetrics } from 'react-native-safe-area-context';
+import { SafeAreaProvider,initialWindowMetrics,SafeAreaView } from 'react-native-safe-area-context';
 
 export default function App() {
   return (
     <Provider store={store}>
       <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-        <NavigationContainer>
-          <StatusBar
-            style='light'
-            translucent={true}
-          />
-          <Navigation />
-        </NavigationContainer> 
+        <SafeAreaView style={{ flex: 1, backgroundColor: "#1A2902" }}
+            edges={['top','bottom']}  >
+          <NavigationContainer>
+            <StatusBar
+              style='light'
+              translucent={true}
+            />
+            <Navigation />
+          </NavigationContainer> 
+        </SafeAreaView>
       </SafeAreaProvider>
     </Provider>
   );

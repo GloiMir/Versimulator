@@ -18,8 +18,19 @@ import { useDispatch } from 'react-redux'
 
 import {SafeAreaView,useSafeAreaInsets} from 'react-native-safe-area-context'
 
+import {useHeaderHeight} from '@react-navigation/elements'
+// import { useSafeAreaInsets } from 'react-native-safe-area-context'
+
+
 const Home = (props) => {
-    const insets = useSafeAreaInsets()
+
+    const insets = useSafeAreaInsets();
+    const headerHeight = useHeaderHeight();
+    const windowHeight = Dimensions.get('window').height;
+
+    // La zone utile réelle est :
+    const contentHeight = windowHeight - headerHeight - insets.bottom;
+
     const dispatch = useDispatch()
     const coupons = useSelector(state=>state.coupons)
     const [show,setShow] = useState(false)
@@ -98,7 +109,7 @@ const Home = (props) => {
         chargerCoupons()
     },[])
     return (
-        <SafeAreaView style={[Style.container,{height:Dimensions.get('window').height-50-insets.top}]} edges={['right', 'left', 'bottom']}>
+        <SafeAreaView style={[Style.container,{height:contentHeight}]} edges={['right', 'left', 'bottom']}>
             <FlashList
                 estimatedItemSize={50}
                 data={coupons}
